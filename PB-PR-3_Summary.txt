@@ -1,0 +1,58 @@
+POWER BI PROJECT SUMMARY
+
+Project Overview: This project was developed in Power BI using a star
+schema model with Fact and Dimension tables. The objective was to
+perform calculated columns, DAX measures, time intelligence, filter
+context handling, and present all outputs using a single Matrix visual
+as per the given requirements.
+
+Dataset Tables Used: - Sales_Fact - Returns_Fact - Customer_Dim -
+Product_Dim - Date_Dim - Region_Dim
+
+Relationships: - Sales_Fact connected to all dimension tables using
+Many-to-One relationships. - Returns_Fact linked to Sales_Fact using
+SalesID. - Single-direction filtering applied to avoid ambiguity.
+
+Calculated Columns Implemented: 1. Profit column created in Sales_Fact
+(SalesAmount - Cost). 2. ReturnFlag column added in Sales_Fact to
+identify Returned vs Not Returned sales. 3. Customer Full Name column
+created in Customer_Dim by combining FirstName and LastName. 4. Product
+Category column added in Sales_Fact using RELATED() from Product_Dim.
+
+Measure Management: - A dedicated Measure_Table was created to store all
+DAX measures for better organization.
+
+Measures Created: - Total Sales - Total Cost - Total Profit - Average
+Sale per Transaction - Return Rate % - Year-To-Date (YTD) Sales - Sales
+Last Year (LY) - Running Total - Year-over-Year Sales Growth - Current
+vs Previous Month Sales Difference
+
+Major Issue Faced and Resolved: Return Rate % was initially showing
+incorrect values (greater than 100%) at lower hierarchy levels such as
+Month, Product Category, and Customer Segment.
+
+Root Cause: - Row-level duplication caused by filter context propagation
+in the matrix hierarchy.
+
+Final Solution: - Return Rate % measure was corrected using
+DISTINCTCOUNT and REMOVEFILTERS to control unwanted filter context and
+prevent duplication.
+
+Corrected Return Rate % Logic: Returned Transactions / Total Sales
+Transactions
+
+Time Intelligence: - TOTALYTD, SAMEPERIODLASTYEAR, and DATESBETWEEN
+functions were used. - Running Total and YTD calculations were validated
+across different hierarchy levels.
+
+Matrix Visual Configuration: - Only ONE Matrix visual used as per
+instruction. - Rows hierarchy: Region → Month → Product Category →
+Customer Segment - Values: Total Sales, Total Profit, Return Rate %, YTD
+Sales, Running Total
+
+Final Outcome: - All tasks were successfully completed. - Errors were
+identified, debugged, and resolved. - The final matrix provides
+accurate, scalable, and interview-ready insights. - The project follows
+best practices for DAX, modeling, and visualization.
+
+Status: PROJECT COMPLETED SUCCESSFULLY
